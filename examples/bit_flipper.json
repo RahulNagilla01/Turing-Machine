@@ -1,0 +1,44 @@
+{
+  "name": "Bit Flipper (0 <-> 1)",
+  "states": [
+    "q0",
+    "q_accept",
+    "q_reject"
+  ],
+  "input_alphabet": [
+    "0",
+    "1"
+  ],
+  "tape_alphabet": [
+    "0",
+    "1",
+    "_"
+  ],
+  "blank_symbol": "_",
+  "start_state": "q0",
+  "accept_state": "q_accept",
+  "reject_state": "q_reject",
+  "transitions": [
+    {
+      "from_state": "q0",
+      "read": "0",
+      "to_state": "q0",
+      "write": "1",
+      "move": "R"
+    },
+    {
+      "from_state": "q0",
+      "read": "1",
+      "to_state": "q0",
+      "write": "0",
+      "move": "R"
+    },
+    {
+      "from_state": "q0",
+      "read": "_",
+      "to_state": "q_accept",
+      "write": "_",
+      "move": "R"
+    }
+  ]
+}

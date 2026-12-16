@@ -1,0 +1,23 @@
+{
+  "name": "One Followed by Even Zeros",
+  "states": ["q_start", "q_even_zeros", "q_odd_zeros", "q_accept", "q_reject"],
+  "input_alphabet": ["0", "1"],
+  "tape_alphabet": ["0", "1", "_"],
+  "blank_symbol": "_",
+  "start_state": "q_start",
+  "accept_state": "q_accept",
+  "reject_state": "q_reject",
+  "transitions": [
+    { "from_state": "q_start", "read": "1", "to_state": "q_even_zeros", "write": "1", "move": "R" },
+    { "from_state": "q_start", "read": "0", "to_state": "q_reject", "write": "0", "move": "R" },
+    { "from_state": "q_start", "read": "_", "to_state": "q_reject", "write": "_", "move": "R" },
+
+    { "from_state": "q_even_zeros", "read": "0", "to_state": "q_odd_zeros", "write": "0", "move": "R" },
+    { "from_state": "q_even_zeros", "read": "1", "to_state": "q_reject", "write": "1", "move": "R" },
+    { "from_state": "q_even_zeros", "read": "_", "to_state": "q_accept", "write": "_", "move": "R" },
+
+    { "from_state": "q_odd_zeros", "read": "0", "to_state": "q_even_zeros", "write": "0", "move": "R" },
+    { "from_state": "q_odd_zeros", "read": "1", "to_state": "q_reject", "write": "1", "move": "R" },
+    { "from_state": "q_odd_zeros", "read": "_", "to_state": "q_reject", "write": "_", "move": "R" }
+  ]
+}
